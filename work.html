@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work | WebDev Studio - Our Portfolio</title>
+  <meta name="description"
+    content="Explore our selected work and case studies. High-performance web applications, luxury e-commerce stores, and immersive digital experiences.">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    :root {
+      --bg: #030303;
+      --bg2: #080808;
+      --accent: #f97316;
+      --accent-glow: rgba(249, 115, 22, 0.4);
+      --text: #ffffff;
+      --muted: #a1a1aa;
+      --card: #0d0d0d;
+      --border: rgba(255, 255, 255, 0.05);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* PREMIUM NOISE OVERLAY */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://grainy-gradients.vercel.app/noise.svg');
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* PROFESSIONAL TYPOGRAPHY */
+    h1,
+    h2,
+    h3 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: block;
+      width: fit-content;
+
+      /* SMOOTH SHIMMER EFFECT */
+      background: linear-gradient(to right,
+          #fff 0%,
+          var(--accent) 30%,
+          #fff 50%,
+          var(--accent) 70%,
+          #fff 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: logoShimmer 6s linear infinite, headingGlow 4s ease-in-out infinite;
+      padding-right: 20px;
+    }
+
+    h1 span,
+    h2 span,
+    h3 span {
+      -webkit-text-fill-color: transparent;
+      background-clip: inherit;
+      -webkit-background-clip: inherit;
+      color: transparent;
+    }
+
+    .hero-title {
+      margin: 0 auto 2rem;
+    }
+
+
+    .char {
+      display: inline-block;
+    }
+
+    /* REVEAL ON SCROLL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 1s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* GLASS NAVBAR */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1.2rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(3, 3, 3, 0.5);
+      backdrop-filter: blur(30px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      letter-spacing: -1px;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+
+      /* SMOOTH SHIMMER EFFECT */
+      background: linear-gradient(to right,
+          var(--accent) 0%,
+          #fff 25%,
+          var(--accent) 50%,
+          #fff 75%,
+          var(--accent) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: logoShimmer 4s linear infinite, logoSmoothGlow 3s ease-in-out infinite;
+    }
+
+    .logo span {
+      -webkit-text-fill-color: #fff;
+      transition: all 0.5s;
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+      letter-spacing: 0px;
+      filter: drop-shadow(0 0 15px var(--accent));
+    }
+
+    .logo:hover span {
+      -webkit-text-fill-color: var(--accent);
+    }
+
+    @keyframes logoShimmer {
+      to {
+        background-position: 200% center;
+      }
+    }
+
+    @keyframes logoSmoothGlow {
+
+      0%,
+      100% {
+        filter: drop-shadow(0 0 2px rgba(249, 115, 22, 0.2));
+      }
+
+      50% {
+        filter: drop-shadow(0 0 12px rgba(249, 115, 22, 0.6));
+      }
+    }
+
+    @keyframes headingGlow {
+
+      0%,
+      100% {
+        filter: drop-shadow(0 0 5px rgba(249, 115, 22, 0.2));
+      }
+
+      50% {
+        filter: drop-shadow(0 0 15px rgba(249, 115, 22, 0.5));
+      }
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-family: 'Space Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #fff;
+      text-shadow: 0 0 10px var(--accent), 0 0 20px rgba(249, 115, 22, 0.4);
+      letter-spacing: 3px;
+    }
+
+    .nav-links a.active::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .back-btn {
+      color: var(--muted);
+      text-decoration: none;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s;
+      padding: 0.6rem 1.2rem;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+    }
+
+    .back-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
+    /* HERO */
+    .work-hero {
+      min-height: 60vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 2rem;
+      background: radial-gradient(circle at 50% 50%, rgba(249, 115, 22, 0.08) 0%, transparent 50%);
+      position: relative;
+    }
+
+    .hero-tag {
+      font-family: 'Space Mono', monospace;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 5px;
+      margin-bottom: 1.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .hero-title {
+      font-size: clamp(3.5rem, 8vw, 7.5rem);
+      line-height: 0.9;
+      margin-bottom: 2rem;
+      font-weight: 800;
+      letter-spacing: -3px;
+    }
+
+    .hero-desc {
+      max-width: 600px;
+      color: var(--muted);
+      font-size: 1.1rem;
+      line-height: 1.8;
+    }
+
+    /* PORTFOLIO GRID */
+    .portfolio-grid {
+      padding: 6rem 4rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+      gap: 3rem;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .work-card {
+      position: relative;
+      border-radius: 32px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      background: var(--card);
+      border: 1px solid var(--border);
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
+
+    .work-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      opacity: 0.7;
+    }
+
+    .work-card:hover img {
+      transform: scale(1.1);
+      opacity: 1;
+    }
+
+    .work-info {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 3rem;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.9), transparent);
+      transform: translateY(20px);
+      opacity: 0;
+      transition: all 0.5s;
+    }
+
+    .work-card:hover .work-info {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .work-label {
+      font-family: 'Space Mono', monospace;
+      color: var(--accent);
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      margin-bottom: 0.8rem;
+    }
+
+    .work-title {
+      font-size: 2rem;
+      color: #fff;
+    }
+
+    /* CTA FOOTER */
+    footer {
+      padding: 8rem 4rem;
+      text-align: center;
+      background: var(--bg2);
+    }
+
+    .cta-title {
+      font-size: 4rem;
+      margin-bottom: 2rem;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      padding: 1.2rem 3.5rem;
+      background: var(--accent);
+      color: #000;
+      text-decoration: none;
+      font-family: 'Space Mono', monospace;
+      font-weight: 800;
+      border-radius: 999px;
+      transition: all 0.3s;
+    }
+
+    .cta-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 15px 30px rgba(249, 115, 22, 0.3);
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 1rem 1.5rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero-title {
+        font-size: 3.5rem;
+      }
+
+      .portfolio-grid {
+        padding: 4rem 1.5rem;
+        grid-template-columns: 1fr;
+      }
+
+      footer {
+        padding: 6rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <a href="webdev.html" class="logo">WEB<span>DEV</span></a>
+    <ul class="nav-links">
+      <li><a href="services.html">Services</a></li>
+      <li><a href="work.html" class="active">Work</a></li>
+      <li><a href="technology.html">Technologies</a></li>
+    </ul>
+    <a href="webdev.html" class="back-btn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="19" y1="12" x2="5" y2="12"></line>
+        <polyline points="12 19 5 12 12 5"></polyline>
+      </svg>
+      Home
+    </a>
+  </nav>
+
+  <section class="work-hero">
+    <p class="hero-tag">Selected Projects</p>
+    <h1 class="hero-title split-text">Our Portfolio</h1>
+    <p class="hero-desc">Explore a selection of our finest work, where design meets engineering to create impactful
+      digital solutions.</p>
+  </section>
+
+  <div class="portfolio-grid">
+    <!-- Project 1 -->
+    <div class="work-card reveal">
+      <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&q=80&w=1200" alt="Nexus">
+      <div class="work-info">
+        <p class="work-label">Web Application</p>
+        <h2 class="work-title">Nexus SaaS Platform</h2>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="work-card reveal">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=1200"
+        alt="Aura">
+      <div class="work-info">
+        <p class="work-label">E-Commerce</p>
+        <h2 class="work-title">Aura Luxury Store</h2>
+      </div>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="work-card reveal">
+      <img src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=1200"
+        alt="Elite">
+      <div class="work-info">
+        <p class="work-label">Portfolio</p>
+        <h2 class="work-title">Elite Creative Showcase</h2>
+      </div>
+    </div>
+
+    <!-- Project 4 -->
+    <div class="work-card reveal">
+      <img src="https://images.unsplash.com/photo-1611974714024-463ef9c0658b?auto=format&fit=crop&q=80&w=1200"
+        alt="Quantum">
+      <div class="work-info">
+        <p class="work-label">Trading Platform</p>
+        <h2 class="work-title">Quantum Stock Dashboard</h2>
+      </div>
+    </div>
+
+    <!-- Project 5 -->
+    <div class="work-card reveal">
+      <img src="https://images.unsplash.com/photo-1600585154340-be6199f7a099?auto=format&fit=crop&q=80&w=1200"
+        alt="Properties">
+      <div class="work-info">
+        <p class="work-label">Real Estate</p>
+        <h2 class="work-title">Elite Properties Site</h2>
+      </div>
+    </div>
+
+    <!-- Project 6 -->
+    <div class="work-card reveal">
+      <img src="https://images.unsplash.com/photo-1676299081847-c0326a0333d5?auto=format&fit=crop&q=80&w=1200"
+        alt="Lumina">
+      <div class="work-info">
+        <p class="work-label">AI & Data</p>
+        <h2 class="work-title">Lumina Intelligence Dashboard</h2>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <h2 class="cta-title">Have a project in mind?</h2>
+    <a href="webdev.html#cta" class="cta-btn" style="margin-bottom: 3rem">Let's Talk</a>
+
+    <div style="margin-top: 4rem; border-top: 1px solid var(--border); padding-top: 3rem">
+      <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 1.5rem">© 2026 WebDev Studio. All rights
+        reserved.</p>
+      <div
+        style="display: flex; justify-content: center; gap: 2rem; font-family: 'Space Mono', monospace; font-size: 0.8rem">
+        <a href="privacy-policy.html" style="color: var(--muted); text-decoration: none; transition: color 0.3s">Privacy
+          Policy</a>
+        <a href="webdev.html" style="color: var(--muted); text-decoration: none; transition: color 0.3s">Home</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Intersection Observer for reveal effects
+    const revealCallback = (entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    };
+    const observer = new IntersectionObserver(revealCallback, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Split text animation
+    const splitText = (el) => {
+      const text = el.innerText;
+      el.innerHTML = text.split('').map(char =>
+        `<span class="char">${char === ' ' ? '&nbsp;' : char}</span>`
+      ).join('');
+    };
+
+    const titleEl = document.querySelector('.hero-title');
+    splitText(titleEl);
+
+    gsap.from(".hero-title .char", {
+      y: 100,
+      opacity: 0,
+      duration: 1,
+      stagger: 0.03,
+      ease: "power4.out",
+    });
+
+    gsap.from(".hero-desc", { y: 30, opacity: 0, duration: 1.5, delay: 0.8, ease: "power4.out" });
+  </script>
+</body>
+
+</html>

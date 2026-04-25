@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy | WebDev Studio</title>
+  <meta name="description"
+    content="Our commitment to your privacy. Learn how WebDev Studio handles and protects your data.">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;600;700&family=Inter:wght@300;400;500&family=Space+Mono:wght@400;700&display=swap"
+    rel="stylesheet">
+  <style>
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box
+    }
+
+    :root {
+      --bg: #030303;
+      --bg2: #080808;
+      --accent: #f97316;
+      --accent-glow: rgba(249, 115, 22, 0.4);
+      --text: #ffffff;
+      --muted: #a1a1aa;
+      --card: #0d0d0d;
+      --border: rgba(255, 255, 255, 0.05);
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* PREMIUM NOISE OVERLAY */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://grainy-gradients.vercel.app/noise.svg');
+      opacity: 0.03;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    /* PROFESSIONAL TYPOGRAPHY */
+    h1,
+    h2,
+    h3 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: block;
+      width: fit-content;
+      background: linear-gradient(to right, #fff 0%, var(--accent) 30%, #fff 50%, var(--accent) 70%, #fff 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: logoShimmer 6s linear infinite, headingGlow 4s ease-in-out infinite;
+      padding-right: 20px;
+    }
+
+    @keyframes logoShimmer {
+      to {
+        background-position: 200% center;
+      }
+    }
+
+    @keyframes headingGlow {
+
+      0%,
+      100% {
+        filter: drop-shadow(0 0 5px rgba(249, 115, 22, 0.2));
+      }
+
+      50% {
+        filter: drop-shadow(0 0 15px rgba(249, 115, 22, 0.5));
+      }
+    }
+
+    /* REVEAL ON SCROLL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 1s cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* GLASS NAVBAR */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 1.2rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(3, 3, 3, 0.5);
+      backdrop-filter: blur(30px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      letter-spacing: -1px;
+      text-decoration: none;
+      display: inline-block;
+      background: linear-gradient(to right, var(--accent) 0%, #fff 25%, var(--accent) 50%, #fff 75%, var(--accent) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: logoShimmer 4s linear infinite;
+    }
+
+    .logo span {
+      -webkit-text-fill-color: #fff;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-family: 'Space Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.4s;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+      letter-spacing: 3px;
+    }
+
+    .back-btn {
+      color: var(--muted);
+      text-decoration: none;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0.6rem 1.2rem;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      transition: all 0.3s;
+    }
+
+    .back-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    /* HERO */
+    .policy-hero {
+      padding: 12rem 2rem 6rem;
+      text-align: center;
+      background: radial-gradient(circle at 50% 50%, rgba(249, 115, 22, 0.05) 0%, transparent 60%);
+    }
+
+    .hero-tag {
+      font-family: 'Space Mono', monospace;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 5px;
+      margin-bottom: 1.5rem;
+      font-size: 0.75rem;
+    }
+
+    .hero-title {
+      font-size: clamp(3rem, 6vw, 5rem);
+      line-height: 1;
+      margin: 0 auto 2rem;
+      font-weight: 800;
+    }
+
+    /* CONTENT */
+    .content-section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem 10rem;
+    }
+
+    .policy-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 4rem;
+      border-radius: 40px;
+      margin-bottom: 3rem;
+      transition: all 0.4s;
+    }
+
+    .policy-card:hover {
+      border-color: rgba(249, 115, 22, 0.2);
+      transform: translateY(-5px);
+    }
+
+    .policy-card h2 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      -webkit-text-fill-color: #fff;
+      background: none;
+      animation: none;
+      filter: none;
+    }
+
+    .policy-card p {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+      font-size: 1.05rem;
+    }
+
+    .policy-card ul {
+      list-style: none;
+      margin-bottom: 1.5rem;
+    }
+
+    .policy-card li {
+      color: var(--muted);
+      margin-bottom: 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .policy-card li::before {
+      content: "→";
+      color: var(--accent);
+      font-family: 'Space Mono', monospace;
+    }
+
+    /* FOOTER */
+    footer {
+      padding: 6rem 4rem;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 2rem;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.8rem;
+    }
+
+    .footer-links a {
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 1rem 2rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .policy-card {
+        padding: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <a href="webdev.html" class="logo">WEB<span>DEV</span></a>
+    <div style="display: flex; gap: 2rem; align-items: center">
+      <ul class="nav-links">
+        <li><a href="services.html">Services</a></li>
+        <li><a href="work.html">Work</a></li>
+        <li><a href="technology.html">Technologies</a></li>
+      </ul>
+      <a href="webdev.html" class="back-btn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Home
+      </a>
+    </div>
+  </nav>
+
+  <section class="policy-hero reveal">
+    <p class="hero-tag">Commitment</p>
+    <h1 class="hero-title">Privacy Policy</h1>
+    <p style="color: var(--muted); max-width: 600px; margin: 0 auto">Last updated: April 25, 2026</p>
+  </section>
+
+  <div class="content-section">
+    <div class="policy-card reveal">
+      <h2>1. Introduction</h2>
+      <p>At WebDev Studio, we respect your privacy and are committed to protecting it through our compliance with this
+        policy. This policy describes the types of information we may collect from you or that you may provide when you
+        visit our website.</p>
+    </div>
+
+    <div class="policy-card reveal">
+      <h2>2. Information We Collect</h2>
+      <p>We collect several types of information from and about users of our Website, including:</p>
+      <ul>
+        <li>Identity Data: Name, username or similar identifier.</li>
+        <li>Contact Data: Email address and telephone numbers.</li>
+        <li>Technical Data: IP address, browser type, and version.</li>
+        <li>Usage Data: Information about how you use our website.</li>
+      </ul>
+    </div>
+
+    <div class="policy-card reveal">
+      <h2>3. How We Use Your Information</h2>
+      <p>We use information that we collect about you or that you provide to us:</p>
+      <ul>
+        <li>To present our Website and its contents to you.</li>
+        <li>To provide you with information, products, or services that you request from us.</li>
+        <li>To fulfill any other purpose for which you provide it.</li>
+        <li>To notify you about changes to our Website or any products or services we offer.</li>
+      </ul>
+    </div>
+
+    <div class="policy-card reveal">
+      <h2>4. Data Security</h2>
+      <p>We have implemented measures designed to secure your personal information from accidental loss and from
+        unauthorized access, use, alteration, and disclosure. All information you provide to us is stored on our secure
+        servers behind firewalls.</p>
+    </div>
+
+    <div class="policy-card reveal">
+      <h2>5. Your Rights</h2>
+      <p>Under certain circumstances, you have rights under data protection laws in relation to your personal data,
+        including the right to:</p>
+      <ul>
+        <li>Request access to your personal data.</li>
+        <li>Request correction of your personal data.</li>
+        <li>Request erasure of your personal data.</li>
+        <li>Object to processing of your personal data.</li>
+      </ul>
+    </div>
+
+    <div class="policy-card reveal">
+      <h2>6. Contact Us</h2>
+      <p>To ask questions or comment about this privacy policy and our privacy practices, contact us at:</p>
+      <p style="color: var(--accent); font-family: 'Space Mono', monospace;">privacy@webdev-studio.tech</p>
+    </div>
+  </div>
+
+  <footer>
+    <div style="margin-bottom: 2rem">
+      <a href="webdev.html" class="logo" style="font-size: 1.4rem">WEB<span>DEV</span></a>
+    </div>
+    <p style="color: var(--muted); font-size: 0.9rem">© 2026 WebDev Studio. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="services.html">Services</a>
+      <a href="work.html">Work</a>
+      <a href="technology.html">Technologies</a>
+      <a href="privacy-policy.html" style="color: #fff">Privacy Policy</a>
+    </div>
+  </footer>
+
+  <script>
+    const revealCallback = (entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    };
+
+    const observer = new IntersectionObserver(revealCallback, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+
+</html>
